@@ -64,12 +64,14 @@ static const iocshArg phytronBrakeOutputArg2 = {"Output index", iocshArgDouble};
 static const iocshArg phytronBrakeOutputArg3 = {"Motor disable flag", iocshArgInt};
 static const iocshArg phytronBrakeOutputArg4 = {"Brake engage wait time (ms)", iocshArgDouble};
 static const iocshArg phytronBrakeOutputArg5 = {"Brake release wait time (ms)", iocshArgDouble};
+static const iocshArg phytronBrakeOutputArg6 = {"Brake idle wait time (ms)", iocshArgDouble};
 static const iocshArg* const phytronBrakeOutputArgs[] = {&phytronBrakeOutputArg0,
                                                          &phytronBrakeOutputArg1,
                                                          &phytronBrakeOutputArg2,
                                                          &phytronBrakeOutputArg3,
                                                          &phytronBrakeOutputArg4,
-                                                         &phytronBrakeOutputArg5};
+                                                         &phytronBrakeOutputArg5,
+                                                         &phytronBrakeOutputArg6};
 
 /** Parameters for iocsh Phytron I/O controller registration */
 static const iocshArg phytronCreateIOArg0 = {"IO Controller Name", iocshArgString};
@@ -144,7 +146,7 @@ static void phytronCreateAxisCallFunc(const iocshArgBuf *args)
 
 static void phytronBrakeOutputCallFunc(const iocshArgBuf *args)
 {
-  phytronAxis::phytronBrakeOutput(args[0].sval, args[1].dval, args[2].dval, args[3].ival, args[4].dval, args[5].dval);
+  phytronAxis::phytronBrakeOutput(args[0].sval, args[1].dval, args[2].dval, args[3].ival, args[4].dval, args[5].dval, args[6].dval);
 }
 
 static void phytronCreateDigitalIOcontrollerCallFunc(const iocshArgBuf *args)

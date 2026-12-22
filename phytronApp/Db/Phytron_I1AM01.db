@@ -1140,11 +1140,15 @@ record(ai, "$(P)$(M)-MOTOR-TEMP")
 }
 
 ################################################################################
-# Brake output (digital output) for releasing motor brake
+# define the digital output thats used for automated motor brake
+# example 1.1 first DIO module first DO also -1.1 for reversed output
+# its not used to open or release the brake from operator
+# if turned off (0.0) it may keep the brakes state
+# ! to change the brake state trigger the corresponding DO direct
 ################################################################################
 record(ao, "$(P)$(M)-BRAKE-OUTPUT")
 {
-    field(DESC, "Brake output")
+    field(DESC, "conf. brake DO sel. (+-n.n or 0.0)")
     field(DTYP, "asynFloat64")
     field(OUT, "@asyn($(PORT), $(ADDR), $(TIMEOUT))AXIS_BRAKE_OUTPUT")
     info(asyn:READBACK, "1")
@@ -1186,6 +1190,20 @@ record(ao, "$(P)$(M)-BRAKE-RELEASE-TIME")
     field(DTYP, "asynFloat64")
     field(EGU, "sec")
     field(OUT, "@asyn($(PORT), $(ADDR), $(TIMEOUT))AXIS_BRAKE_RELEASE_TIME")
+    info(asyn:READBACK, "1")
+    info(autosaveFields, "VAL")
+}
+################################################################################
+# Time to hold the brake before  (seconds)
+################################################################################
+record(ao, "$(P)$(M)-BRAKE-IDLE-HOLD-TIME")
+{
+    field(DESC, "time to wait befor brake")
+    field(DTYP, "asynFloat64")
+    field(EGU, "sec")
+    field(DRVL, "0")
+    field(DRVH, "60")
+    field(OUT, "@asyn($(PORT), $(ADDR), $(TIMEOUT))AXIS_BRAKE_IDLE_HOLD_TIME")
     info(asyn:READBACK, "1")
     info(autosaveFields, "VAL")
 }
